@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Golden Crumb Cookie Bakery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBDDE2;--bg2:#FFF4E6;--ink:#3A1E14;--muted:#7A5648;--card:#FFFFFF;--accent:#2E3A93;--accent-ink:#FFFFFF;--butter:#FFD36B;--line:#E9B9C0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2A1612;--bg2:#351D17;--ink:#FFE9D2;--muted:#D3AE98;--card:#41261E;--accent:#FFD36B;--accent-ink:#2A1612;--line:#5A382D}}
+:root[data-theme="dark"]{--bg:#2A1612;--bg2:#351D17;--ink:#FFE9D2;--muted:#D3AE98;--card:#41261E;--accent:#FFD36B;--accent-ink:#2A1612;--line:#5A382D}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-family:Gloock,serif;font-size:1.5rem;text-decoration:none}
+nav a.l{margin-left:22px;text-decoration:none;font-weight:500}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:14px 26px;font:700 1rem "DM Sans",sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:30px 0 80px}
+.hero h1{font-size:clamp(2.8rem,7vw,5.4rem);letter-spacing:-.02em}
+.hero p{max-width:34ch;color:var(--muted);font-size:1.15rem;margin:22px 0 28px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;text-align:center}
+.stage svg{width:100%;max-width:440px;overflow:visible;cursor:pointer}
+.hint{font-size:.9rem;color:var(--muted);margin-top:6px}
+.hint button{background:none;border:0;color:var(--ink);font:700 .9rem "DM Sans";text-decoration:underline;cursor:pointer;padding:4px}
+#cookie,.chip,.steam path{transform-box:fill-box;transform-origin:center}
+.go #cookie{animation:puff 5s ease-out both}
+.go .dough{animation:bake 5s ease-in-out both}
+.go .chip{animation:drop .7s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(.5s + var(--i)*.22s)}
+.go .glow{animation:glow 5s ease-in-out both}
+.go .steam path{animation:steam 2.4s ease-in infinite;animation-delay:calc(var(--i)*.7s + 3s)}
+.steam path{opacity:0}
+.dough{fill:#C8863F}
+@keyframes bake{0%{fill:#F5E2B8}100%{fill:#C8863F}}
+@keyframes puff{0%{transform:scale(.7,.55)}60%{transform:scale(1.04,.98)}100%{transform:scale(1)}}
+@keyframes drop{0%{transform:translateY(-140px) rotate(-40deg);opacity:0}50%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes glow{0%{opacity:0}40%{opacity:.9}100%{opacity:.25}}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}30%{opacity:.7}100%{opacity:0;transform:translateY(-50px)}}
+.wob{animation:wob .5s}
+@keyframes wob{25%{transform:rotate(-5deg) scale(.96)}60%{transform:rotate(4deg) scale(1.03)}}
+.crumb{position:fixed;width:9px;height:9px;border-radius:50%;background:#C8863F;pointer-events:none;z-index:50;transition:transform .8s cubic-bezier(.2,.8,.4,1),opacity .8s}
+/* sections */
+section{padding:70px 0}
+.alt{background:var(--bg2)}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:10px}
+.lede{color:var(--muted);max-width:46ch;margin:0 0 36px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.item{background:var(--card);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.item:nth-child(2n){border-radius:28px 70px 28px 28px}
+.item:nth-child(3n){border-radius:70px 28px 28px 28px}
+.item svg{width:96px;height:96px;margin-bottom:6px}
+.item h3{font-size:1.4rem}
+.item p{margin:0;color:var(--muted);font-size:.98rem;flex:1}
+.buy{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.price{font-weight:700}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 1.1rem sans-serif;cursor:pointer}
+.qty output{min-width:1.4em;text-align:center;font-weight:700}
+.box{margin-top:26px;background:var(--ink);color:var(--bg);border-radius:24px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.box b{font-family:Gloock,serif;font-size:1.5rem;font-weight:400}
+.box .btn{background:var(--butter);color:#3A1E14}
+#note{margin:12px 0 0;color:var(--muted);min-height:1.6em}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px;counter-reset:s}
+.steps div{counter-increment:s;border-top:3px solid var(--ink);padding-top:16px}
+.steps div::before{content:counter(s);font-family:Gloock,serif;font-size:2.6rem;color:var(--accent)}
+.steps h3{font-size:1.35rem;margin:4px 0 6px}
+.steps p{margin:0;color:var(--muted)}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.visit dl{margin:0}.visit dt{font-weight:700;margin-top:10px}.visit dd{margin:0;color:var(--muted)}
+.sold{background:var(--butter);color:#3A1E14;border-radius:28px;padding:28px}
+.sold h3{font-size:1.7rem;margin-bottom:8px}
+footer{padding:36px 0 50px;color:var(--muted);text-align:center;font-size:.95rem}
+@media (max-width:760px){.hero,.visit{grid-template-columns:1fr}.hero{padding-bottom:50px}nav a.l{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="#top">Golden Crumb</a><div><a class="l" href="#menu">Cookies</a><a class="l" href="#how">How we bake</a><a class="l" href="#visit">Visit</a></div></nav>
+<header class="hero" id="top">
+<div>
+<h1>Baked this morning. Gone by noon.</h1>
+<p>Small-batch cookies with browned butter, real chocolate and a soft middle. We bake every day until we run out.</p>
+<div class="row"><a class="btn" href="#menu">Build your box</a><a class="btn ghost" href="#visit">Find the shop</a></div>
+</div>
+<div class="stage">
+<svg id="oven" class="go" viewBox="0 0 300 310" role="img" aria-label="A cookie baking: the dough puffs up, chocolate chips drop in and it turns golden brown">
+<defs><radialGradient id="g"><stop offset="0" stop-color="#FFB347"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient></defs>
+<circle class="glow" cx="150" cy="150" r="150" fill="url(#g)" opacity="0"/>
+<ellipse cx="150" cy="282" rx="105" ry="12" fill="#3A1E14" opacity=".18"/>
+<g id="cookie">
+<path class="dough" d="M150 28C212 22 272 70 274 140C278 214 216 274 150 272C80 272 26 216 28 146C26 76 90 30 150 28Z" stroke="#9A5F2A" stroke-width="5"/>
+<g id="chips"></g>
+</g>
+<g class="steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+<path style="--i:0" d="M110 20c-12-14 12-22 0-38"/><path style="--i:1" d="M150 14c-12-14 12-22 0-38"/><path style="--i:2" d="M190 20c-12-14 12-22 0-38"/>
+</g>
+</svg>
+<p class="hint">Tap the cookie to take a bite · <button id="again" type="button">Bake another</button></p>
+</div>
+</header>
+</div>
+
+<section class="alt" id="menu"><div class="wrap">
+<h2>Today’s cookies</h2>
+<p class="lede">Pick your favorites and watch the box fill up. Every cookie is about the size of your palm.</p>
+<div class="menu" id="list"></div>
+<div class="box"><div><b id="count">0 cookies</b><br><span id="total">Add a cookie to start your box.</span></div><button class="btn" id="order" type="button">Show my order</button></div>
+<p id="note" aria-live="polite"></p>
+</div></section>
+
+<section id="how"><div class="wrap">
+<h2>How a cookie gets here</h2>
+<p class="lede">Nothing fancy. Just patience and good butter.</p>
+<div class="steps">
+<div><h3>Brown the butter</h3><p>We cook it slowly until it smells like toasted hazelnuts. That’s where the caramel flavor comes from.</p></div>
+<div><h3>Rest the dough</h3><p>The dough sits in the fridge for 36 hours, so the cookies bake up chewy with crisp edges.</p></div>
+<div><h3>Bake in small batches</h3><p>Twelve cookies at a time, pulled while the centers are still soft, then finished with flaky salt.</p></div>
+</div></div></section>
+
+<section class="alt" id="visit"><div class="wrap visit">
+<div><h2>Come say hi</h2>
+<dl><dt>Open daily</dt><dd>8 am to 7 pm, or until the last tray is gone</dd>
+<dt>Find us</dt><dd>12 Sugar Lane, Cookietown (replace with your address)</dd>
+<dt>Orders and events</dt><dd>hello@goldencrumb.example (replace with your email)</dd></dl></div>
+<div class="sold"><h3>Baking for a party?</h3><p>Order two dozen or more at least two days ahead and we’ll pack them in a gift box with your name on it.</p></div>
+</div></section>
+<footer>Made with butter and a little too much sugar. © Golden Crumb</footer>
+
+<script>
+var CHIPS=[[95,95],[160,80],[205,120],[120,150],[180,170],[80,170],[150,215],[215,190],[110,225]];
+document.getElementById('chips').innerHTML=CHIPS.map(function(c,i){return '<ellipse class="chip" style="--i:'+i+'" cx="'+c[0]+'" cy="'+c[1]+'" rx="17" ry="12" transform="rotate('+(i*37%90)+' '+c[0]+' '+c[1]+')" fill="#3A1E14"/>'}).join('');
+var oven=document.getElementById('oven');
+function replay(){oven.classList.remove('go');void oven.getBoundingClientRect();oven.classList.add('go')}
+document.getElementById('again').onclick=replay;
+oven.addEventListener('click',function(e){
+ oven.classList.remove('wob');void oven.getBoundingClientRect();oven.classList.add('wob');
+ for(var i=0;i<10;i++){var s=document.createElement('span');s.className='crumb';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
+  (function(s){requestAnimationFrame(function(){var a=Math.random()*6.28,d=40+Math.random()*70;s.style.transform='translate('+Math.cos(a)*d+'px,'+(Math.sin(a)*d+60)+'px)';s.style.opacity=0});setTimeout(function(){s.remove()},900)})(s)}
+});
+var MENU=[
+{n:'Brown butter chocolate chunk',d:'Our classic. Gooey dark chocolate and flaky salt.',p:3.5,b:'#D39A55',c:'#3A1E14'},
+{n:'Espresso sea salt',d:'Cold-brew coffee dough with a crunchy salt top.',p:3.75,b:'#A9703F',c:'#F3E0C4'},
+{n:'Strawberry pistachio',d:'Pink, chewy and dotted with roasted pistachios.',p:4,b:'#F3A6B5',c:'#7CA05A'},
+{n:'Honey oat raisin',d:'Chewy oats, plump raisins and a swirl of honey.',p:3.25,b:'#E2B873',c:'#6B2E3A'},
+{n:'Double dark cocoa',d:'Fudgy, deep and finished with melted white chocolate.',p:3.75,b:'#5B3225',c:'#FFF1D6'}];
+var qty=MENU.map(function(){return 0});
+function mini(m,k){var s='';for(var i=0;i<6;i++){var a=i*1.1+k,x=50+Math.cos(a)*(10+i*4),y=50+Math.sin(a*1.3)*(10+i*4);s+='<ellipse cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" rx="7" ry="5" fill="'+m.c+'"/>'}
+ return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6C74 4 94 26 94 50C95 76 74 95 50 94C24 94 6 76 6 50C5 26 26 7 50 6Z" fill="'+m.b+'"/>'+s+'</svg>'}
+var list=document.getElementById('list');
+list.innerHTML=MENU.map(function(m,i){return '<article class="item">'+mini(m,i)+'<h3>'+m.n+'</h3><p>'+m.d+'</p><div class="buy"><span class="price">$'+m.p.toFixed(2)+'</span><div class="qty"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Remove one '+m.n+'">−</button><output id="q'+i+'">0</output><button type="button" data-i="'+i+'" data-d="1" aria-label="Add one '+m.n+'">+</button></div></div></article>'}).join('');
+function update(){var n=0,t=0;qty.forEach(function(q,i){n+=q;t+=q*MENU[i].p;document.getElementById('q'+i).textContent=q});
+ document.getElementById('count').textContent=n+(n===1?' cookie':' cookies');
+ document.getElementById('total').textContent=n?'Total $'+t.toFixed(2):'Add a cookie to start your box.';}
+list.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i;qty[i]=Math.max(0,qty[i]+(+b.dataset.d));update();document.getElementById('note').textContent=''});
+document.getElementById('order').onclick=function(){var l=[],t=0;qty.forEach(function(q,i){if(q){l.push(q+' × '+MENU[i].n);t+=q*MENU[i].p}});
+ document.getElementById('note').textContent=l.length?'Your order: '+l.join(', ')+'. Total $'+t.toFixed(2)+'. Show this at the counter or send it to us.':'Your box is empty. Tap + on a cookie to add it.'};
+</script>
+</body>
+</html>
